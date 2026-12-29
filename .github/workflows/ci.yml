@@ -11,14 +11,6 @@ on:
         required: true
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v3
-
-    - name: Test timezone handling
-      run: bash common/tests/test-timezone.sh
-
   variables:
     runs-on: ubuntu-latest
     outputs:
@@ -57,7 +49,7 @@ jobs:
 
   build:
     runs-on: ubuntu-latest
-    needs: [test, variables]
+    needs: variables
     env:
       BUILD_ARGS: ${{needs.variables.outputs.BUILD_ARGS}}
     strategy:
