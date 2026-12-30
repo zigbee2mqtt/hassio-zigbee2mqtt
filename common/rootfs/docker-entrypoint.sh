@@ -87,7 +87,10 @@ function export_config() {
 export_config 'mqtt'
 export_config 'serial'
 
-export TZ="$(bashio::supervisor.timezone)"
+if [ -z "${TZ:-}" ]; then
+    TZ="$(bashio::supervisor.timezone 2>/dev/null || true)"
+    if [ -n "$TZ" ]; then export TZ; else unset TZ; fi
+fi
 
 if (bashio::config.is_empty 'mqtt' || ! (bashio::config.has_value 'mqtt.server' || bashio::config.has_value 'mqtt.user' || bashio::config.has_value 'mqtt.password')) && bashio::var.has_value "$(bashio::services 'mqtt')"; then
     if bashio::var.true "$(bashio::services 'mqtt' 'ssl')"; then
