@@ -1,3 +1,6 @@
+## 2.15.0-1
+- Updated Zigbee2MQTT to version [`2.15.0`](https://github.com/Koenkk/zigbee2mqtt/releases/tag/2.15.0)
+
 ## 2.14.4-1
 - Updated Zigbee2MQTT to version [`2.14.4`](https://github.com/Koenkk/zigbee2mqtt/releases/tag/2.14.4)
 
